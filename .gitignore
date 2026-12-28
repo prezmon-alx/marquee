@@ -1,0 +1,14 @@
+node_modules/
+dist/
+coverage/
+.env
+*.log
+*.tsbuildinfo
+
+# Personal notes and AI tool files
+PLAN.md
+CLAUDE.md
+AGENTS.md
+.claude/
+.agents/
+apps/api/src/generated/
