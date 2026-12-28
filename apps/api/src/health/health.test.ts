@@ -9,7 +9,7 @@ let url: string;
 beforeAll(async () => {
   const moduleRef = await Test.createTestingModule({ imports: [AppModule] }).compile();
   app = moduleRef.createNestApplication({ logger: false });
-  await app.listen(0); // 0 = any free port
+  await app.listen(0);
   url = await app.getUrl();
 });
 
@@ -19,4 +19,9 @@ it('GET /health/live answers ok', async () => {
   const res = await fetch(`${url}/health/live`);
   expect(res.status).toBe(200);
   expect(await res.json()).toEqual({ status: 'ok' });
+});
+
+it('GET /health/ready answers ok when the database is up', async () => {
+  const res = await fetch(`${url}/health/ready`);
+  expect(res.status).toBe(200);
 });
