@@ -1,8 +1,10 @@
-import { existsSync } from 'node:fs';
 import { defineConfig } from 'vitest/config';
 
-if (existsSync('.env')) process.loadEnvFile('.env');
+process.loadEnvFile('.env.test');
 
 export default defineConfig({
-  test: { include: ['src/**/*.test.ts'] },
+  test: {
+    include: ['src/**/*.test.ts'],
+    globalSetup: './vitest.setup.ts',
+  },
 });
