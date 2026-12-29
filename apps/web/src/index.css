@@ -1,0 +1,21 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+
+@theme {
+  --font-sans: 'Inter Variable', sans-serif;
+  --color-page: light-dark(#fafafa, #09090b);
+  --color-surface: light-dark(#ffffff, #18181b);
+  --color-line: light-dark(#e4e4e7, #27272a);
+  --color-ink: light-dark(#18181b, #fafafa);
+  --color-muted: light-dark(#52525b, #a1a1aa);
+}
+
+@layer base {
+  :root {
+    color-scheme: light dark;
+  }
+
+  body {
+    @apply bg-page text-sm text-ink;
+  }
+}
